@@ -65,6 +65,16 @@
 - **认证**：JWT 置于 `Authorization: Bearer <token>`，在 `deps.py:get_current_user()` 验证
 - **分页**：`PageParams` → `PageResult<T>` (items、total、page、page_size)
 
+## 产物审核工作流（rongchuang-review-commit-push）
+
+所有产物（代码/文档）交付前必须走统一审核流程。命令 `/rongchuang-review-commit-push` 一条命令执行完整三段式：
+
+1. **双智能体并行审查**：`.claude/agents/ai-review-agent.md`（`AI-Review-Agent`，助手/技术视角）+ `.claude/agents/my-review-agent.md`（`My-Review-Agent`，用户/需求视角）并行自动审查。
+2. **用户拍板**：两份审查结论呈现给用户，用户确认「通过」或提修改意见（有意见则修改后重新审查）。
+3. **提交 + 推送**：审查通过后 `git add -A` 全量提交（commit 消息由用户指定），随后 `git push` 推送远程 GitHub。
+
+命令定义：`.claude/commands/rongchuang-review-commit-push.md`。
+
 ## Claude Code 配置
 
 - 配置模板：`settings.example.json`，本地生效需 `cp settings.example.json settings.json`
